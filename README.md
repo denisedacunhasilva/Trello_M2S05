@@ -29,6 +29,7 @@ Arquivo: `gerador_dados.py`
 
 1. **Clone o repositório:**
    ```bash
+<<<<<<< HEAD
    git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
 
 2. **Criar um ambiente virtual limpo:**
@@ -50,3 +51,6 @@ Arquivo: `gerador_dados.py`
   Bash
   pip install -r requirements.txt
   O que o -r faz? Ele diz ao pip para ler o arquivo ("read") em vez de procurar um nome de pacote específico.
+=======
+   git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)# Trello_M2S05
+>>>>>>> 0155268df8fcc4c0496b43c40e729f5aac66fb95
