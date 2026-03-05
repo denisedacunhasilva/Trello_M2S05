@@ -45,7 +45,22 @@ Arquivo: `etl_loja.py`
   - `stg_produtos`
   - `stg_clientes`
 
+### [M2S05] Ex. 04 - Mudança de dados com SCD Tipo 2 
+Arquivo: `etl_loja.py`
+
+- Quando um cliente mudar de endereço, o endereço anterio não pode ser apagado. Desta forma será utilizado o SCD - Tipo 2 - para manter o histórico do cliente.
+
+- Requisitos:
+
+- Identificar quais clientes da stg_clientes tiveram o endereço alterado em comparação com a dim_clientes onde is_current = True.
+
+- Para os clientes que mudaram: fazer um UPDATE na dim_clientes, alterando a coluna is_current para False (isso "fecha" o registro antigo).
+
+Pegue os dados novos desses clientes e faça um INSERT na dim_clientes, com o novo endereço e is_current = True.
 ## Como instalar e rodar
+
+
+### [M2S05] Ex. 04 - Mudança de dados com SCD Tipo 1
 
 1. **Clone o repositório:**
    ```bash

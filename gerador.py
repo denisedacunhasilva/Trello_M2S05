@@ -3,19 +3,13 @@ from pathlib import Path
 import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"/ "raw"
+DATA_DIR = BASE_DIR / "data"
 ARQ_PRODUTOS = DATA_DIR / "produtos.csv"
 ARQ_CLIENTES = DATA_DIR / "clientes.csv"
-
-DATA_DIR_ALTERADOS = BASE_DIR / "data"/ "processed"
-ARQ_PRODUTOS_ALTERADOS = DATA_DIR_ALTERADOS / "produtos.csv"
-ARQ_CLIENTES_ALTERADOS = DATA_DIR_ALTERADOS / "clientes.csv"
-
 
 def garantir_pasta_dados() -> None:
     """Garante que a pasta de dados exista."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    DATA_DIR_ALTERADOS.mkdir(parents=True, exist_ok=True)
 
 def gerar_dados_iniciais() -> None:
     """Parte 1 - cria os CSVs iniciais com 3 produtos e 3 clientes."""
@@ -31,9 +25,9 @@ def gerar_dados_iniciais() -> None:
 
     clientes = pd.DataFrame(
         [
-            {"id_cliente": 1, "nome": "Clóvis de Barros", "enedereco": "Rua 9 de Março, 638 "},
-            {"id_cliente": 2, "nome": "Mário Sérgio Cortella", "enedereco": "Rua XV de Novembro, 3950 "},
-            {"id_cliente": 3, "nome": "Leandro Karnal", "enedereco": "Rua Urussanga, 138 "},
+            {"id_cliente": 1, "nome": "Clóvis de Barros", "endereco": "Rua 9 de Março, 638 "},
+            {"id_cliente": 2, "nome": "Mário Sérgio Cortella", "endereco": "Rua XV de Novembro, 3950 "},
+            {"id_cliente": 3, "nome": "Leandro Karnal", "endereco": "Rua Urussanga, 138 "},
         ]
     )
 
@@ -43,7 +37,7 @@ def gerar_dados_iniciais() -> None:
     print(f"Dados iniciais gerados em: {ARQ_PRODUTOS} e {ARQ_CLIENTES}")
 
 def alterar_dados() -> None:
-    """Parte 2 - altera preço de produto, muda endereçlo e acrescenta cliente."""
+    """Parte 2 - altera preço de produto, muda endereço e acrescenta cliente."""
     garantir_pasta_dados()
 
     if not ARQ_PRODUTOS.exists() or not ARQ_CLIENTES.exists():
@@ -64,8 +58,8 @@ def alterar_dados() -> None:
     clientes = pd.concat([clientes, novo_cliente], ignore_index=True)
     clientes = clientes.drop_duplicates(subset=["id_cliente"], keep="last")
 
-    produtos.to_csv(ARQ_PRODUTOS_ALTERADOS, index=False)
-    clientes.to_csv(ARQ_CLIENTES_ALTERADOS, index=False)
+    produtos.to_csv(ARQ_PRODUTOS, index=False)
+    clientes.to_csv(ARQ_CLIENTES, index=False)
 
     print("Mudanças aplicadas com sucesso.")
 
