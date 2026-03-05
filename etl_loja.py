@@ -46,11 +46,50 @@ def criar_dimensoes(conexao: sqlite3.Connection) -> None:
     conexao.commit()
 
 
+def criar_staging(conexao: sqlite3.Connection) -> None:
+    """ [M2S05] Ex. 03 - Criar as tabelas de staging stg_produtos e stg_clientes"""
+    cursor = conexao.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS stg_produtos (
+            id_produto INTEGER,
+            nome TEXT,
+            preco REAL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS stg_clientes (
+            id_cliente INTEGER,
+            nome TEXT,
+            endereco TEXT,
+            is_current INTEGER,
+            data_inicio TEXT
+        )
+    """)
+
+    conexao.commit()    
+
+
+def carregar_staging(conexao: sqlite3.Connection) -> None:
+    """ [M2S05] Ex. 03 - Carregar arquivos CSV para staging """
+    if not ARQ_PRODUTOS.exists() or not ARQ_CLIENTES.exists():
+        raise FileNotFoundError("Arquivos CSV não encontrados.")
+
+    df_produtos = pd.read_csv(ARQ_PRODUTOS)
+    df_clientes = pd.read_csv(ARQ_CLIENTES)
+
+    df_produtos.to_sql("stg_produtos", conexao, if_exists="replace", index=False)
+    df_clientes.to_sql("stg_clientes", conexao, if_exists="replace", index=False)
+
+
 def executar_etl() -> None:
     # Usando try/finally para garantir que a conexão feche se algo falhar
     conexao = conectar_dw()
     try:
         criar_dimensoes(conexao)
+        criar_staging(conexao)
+        carregar_staging(conexao)
     finally:
         conexao.close()
 

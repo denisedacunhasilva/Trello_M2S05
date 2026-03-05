@@ -34,6 +34,17 @@ Arquivo: `etl_loja.py`
   - `dim_produtos(id_produto, nome, preco)`
   - `dim_clientes(id_cliente, nome, endereco, is_current, dt_inicio)`
 
+### [M2S05] Ex. 03 - Tabela de Stagging
+Arquivo: `etl_loja.py`
+
+- Criação tabelas staging:
+  - `stg_produtos(id_produto, nome, preco)`
+  - `stg_clientes(id_cliente, nome, endereco, is_current, dt_inicio)`
+- Leitura de CSV com Pandas
+- Escrita em tabelas temporárias SQLite:
+  - `stg_produtos`
+  - `stg_clientes`
+
 ## Como instalar e rodar
 
 1. **Clone o repositório:**
