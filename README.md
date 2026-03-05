@@ -25,6 +25,15 @@ Arquivo: `gerador_dados.py`
   - altera endereço de um cliente
   - adiciona um novo cliente
 
+
+### [M2S05] Ex. 02 - Data Warehouse
+Arquivo: `etl_loja.py`
+
+- Conexão com `dw_loja.db`
+- Criação das dimensões:
+  - `dim_produtos(id_produto, nome, preco)`
+  - `dim_clientes(id_cliente, nome, endereco, is_current, dt_inicio)`
+
 ## Como instalar e rodar
 
 1. **Clone o repositório:**
